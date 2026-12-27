@@ -7,6 +7,7 @@ All notable changes to localdive are recorded here. The format follows [Keep a C
 ### Fixed
 
 - `localdive do` in a terminal can click a control behind the empty part of the bar of a running `localdive up` (#430).
+- The question card in the bar has room for questions with two or more lines (#446).
 
 ## [0.3.0] - 2026-12-26
 
