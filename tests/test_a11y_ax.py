@@ -132,6 +132,22 @@ def test_ax_snapshot_maps_filters_and_reads_values(monkeypatch: pytest.MonkeyPat
     assert snapshot.elements[8].visible is False
 
 
+def test_ax_counts_a_control_without_an_enabled_state_as_usable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    row = FakeElement(AXRole="AXRow", AXSubrole="AXOutlineRow", AXTitle="Appearance")
+    del row.attributes["AXEnabled"]
+    off = FakeElement(AXRole="AXRow", AXSubrole="AXOutlineRow", AXTitle="Wi-Fi", AXEnabled=False)
+    window = FakeElement(AXRole="AXWindow", AXChildren=[row, off])
+
+    elements = make_source(monkeypatch, window).snapshot().elements
+
+    assert [(element.name, element.enabled) for element in elements] == [
+        ("Appearance", True),
+        ("Wi-Fi", False),
+    ]
+
+
 def test_ax_snapshot_reports_missing_permission(monkeypatch: pytest.MonkeyPatch) -> None:
     snapshot = make_source(monkeypatch, FakeElement(), trusted=False).snapshot()
 

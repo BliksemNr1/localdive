@@ -191,7 +191,8 @@ class AxSource:
             AX_ROLES,
             subrole,
         )
-        enabled = bool(self._attribute(node, "AXEnabled"))
+        # Not every control has this attribute. Only one that says it is off counts as greyed out.
+        enabled = self._attribute(node, "AXEnabled")
         focused = bool(self._attribute(node, "AXFocused"))
         if box is None:
             return None
@@ -219,7 +220,7 @@ class AxSource:
             name=name,
             value=value,
             box=box,
-            enabled=enabled,
+            enabled=enabled is None or bool(enabled),
             focused=focused,
             checked=checked,
             selected=selected,
